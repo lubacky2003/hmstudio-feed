@@ -1,0 +1,284 @@
+# =====================================================================
+#  hmstudio.com.ua - мода, зірки, відомі люди, б'юті, інтер'єр
+#  Один спільний фід: однакова новина з різних сайтів потрапляє лише раз.
+#  Назви категорій мають збігатися з картою в mu-plugin site-feed-cats.php
+# =====================================================================
+
+feed:
+  title: "HM Studio - мода і зірки"
+  link: "https://hmstudio.com.ua/"
+  description: "Мода, зірки, б'юті, кіно, інтер'єр"
+  language: "uk"
+  timezone: "Europe/Kyiv"
+  ttl: 10
+  output: "news_feed.xml"
+  self_url: "https://lubacky2003.github.io/hmstudio-feed/news_feed.xml"
+  max_items: 400
+  max_age_hours: 72
+  run_budget_sec: 480
+  dedup:
+    enabled: true
+    window_hours: 36
+    title_threshold: 0.6
+    text_threshold: 0.3
+    entity_title_threshold: 0.25
+
+defaults:
+  enabled: true
+  type: rss
+  max_items: 20
+  full_text: true
+  content_selector: ""
+  # --- що вирізати зі статті (діє на всі джерела) ---
+  remove_selectors: ["[class*='related']", "[class*='share']", "[class*='promo']", "[class*='subscribe']",
+                     "[class*='author']", "[class*='tags']", "[class*='comment']", "[class*='banner']",
+                     "[class*='advert']", "[id*='taboola']", "[class*='outbrain']", "[class*='newsletter']",
+                     ".adsbygoogle", "ins", "figure.ad"]
+  # все, що йде ПІСЛЯ такого заголовка/рядка, відрізається (блоки схожих новин унизу)
+  cut_after:
+    - "Читайте також"
+    - "Читайте більше"
+    - "Читайте ще"
+    - "Дивіться також"
+    - "Схожі новини"
+    - "Схожі статті"
+    - "Інші новини"
+    - "Більше новин"
+    - "Новини за темою"
+    - "Популярне"
+    - "Найпопулярніше"
+    - "Останні новини"
+    - "Теги"
+    - "Теґи"
+    - "Читайте также"
+    - "Похожие новости"
+    - "Related"
+    - "Related Articles"
+    - "Related News"
+    - "Read more"
+    - "Read More"
+    - "More on this story"
+    - "Next Up"
+    - "You may also like"
+    - "Most read"
+    - "Most Popular"
+    - "Recommended"
+    - "Leggi anche"
+    - "Potrebbe interessarti"
+    - "Lee también"
+    - "Te puede interesar"
+    - "Más noticias"
+    - "Mehr zum Thema"
+    - "Auch interessant"
+    - "Das könnte Sie auch interessieren"
+    - "À lire aussi"
+    - "Lire aussi"
+    - "Sur le même sujet"
+  # абзаци з цими фразами видаляються
+  strip_phrases:
+    - "Telegram"
+    - "Телеграм"
+    - "WhatsApp"
+    - "Viber"
+    - "Підписуйтесь"
+    - "Підписуйтеся"
+    - "Читайте нас"
+    - "Приєднуйтесь"
+    - "Слідкуйте за"
+    - "Follow us"
+    - "Sign up"
+    - "newsletter"
+    - "Subscribe"
+    - "Download the app"
+    - "Getty Images"
+    - "Фото:"
+    - "Фото -"
+    - "Джерело фото"
+    - "Iscriviti"
+    - "Suscríbete"
+    - "Abonnez-vous"
+    - "Newsletter"
+    - "Запрошуємо приєдн"
+    - "Позначки:"
+    - "Позначка:"
+    - "Читайте більше новин"
+    - "Дивіться також інші матеріали"
+    - "Нагадаємо, раніше наш ресурс"
+    - "Для детальнішого ознайомлення з темою"
+    - "УСІ ВИПУСКИ НОВИН"
+    - "Автор матеріалу"
+    - "Читай також"
+    - "Фото ілюстративне"
+  strip_regex: []
+  remove_link_blocks: true      # абзаци/списки лише з посилань (блоки "читайте також" усередині тексту)
+  remove_captions: true         # підписи до фото, автори фото
+  unwrap_internal_links: true   # посилання на інші статті сайту-джерела -> звичайний текст
+  # картинки, які не потрапляють у фід (логотипи, аватари, іконки, шаблони)
+  exclude_image_patterns: ["logo", "avatar", "profile", "author", "icon", "sprite", "placeholder",
+                           "pixel", "banner", "widget", "template", "_gsc_", "\\.svg", "\\.gif", "1x1", "emoji", "store/"]
+  junk_class_patterns: []       # додаткові regex для класів службових блоків
+  # фрагменти тексту, що вирізаються (згадки сайту-джерела). Для кожного джерела можна додати свої.
+  remove_text_regex:
+    - "[,(-–—]?\\s*(повідомляє|пише|передає|інформує|за даними|з посиланням на)\\s+(видання|сайт|портал|кореспондент)\\s*[^.,;)]*[)]?"
+  include_keywords: []
+  exclude_keywords: []
+  exclude_url_patterns: ["ukr\\.net/", "news\\.google\\.", "/goroskop", "/horoscope", "/astrology/", "/video/", "/video-", "/videos/", "/photo/", "betting", "/paris-sportifs/", "/live/", "/live-blog/", "/liveblog/", "/online/", "/podcast", "/gallery/"]
+  min_text_length: 300
+  categories: []
+  links_nofollow: true
+  remove_links: false
+  timeout: 20
+  delay: 0.5
+
+
+# --- зарубіжні модні видання: рубрика за адресою статті ---
+fashion_rules: &fashion_rules
+  - { category: "Відомі люди", url: ["/(celebrity|celebrities|culture/celebrity)"] }
+  - { category: "Косметологія", url: ["/beauty/", "/hair-beauty/", "/skin"] }
+  - { category: "Кіно, театр", url: ["/culture/film", "/film-tv/", "/movies/", "/tv/"] }
+  - { category: "Світові новини моди", url: ["/fashion"] }
+
+sources:
+
+  # ============== УКРАЇНСЬКІ ==============
+  - id: vogue_ua
+    name: "Vogue UA"
+    type: html
+    url: "https://vogue.ua/"
+    list: { link_regex: "vogue\\.ua/article/(fashion|beauty|culture)/[a-z0-9-]+/[a-z0-9-]+-\\d+\\.html$" }
+    max_items: 15
+    category_rules:
+      - { category: "Тренди", url: ["/article/fashion/"] }
+      - { category: "Косметологія", url: ["/article/beauty/"] }
+      - { category: ["Події", "Афіша"], url: ["/article/culture/art/"] }
+      - { category: "Кіно, театр", url: ["/article/culture/"] }
+    strip_phrases: ["Vogue UA", "Фото: Getty", "Фото: Instagram", "Фото: архів"]
+    exclude_keywords: ["Wishlist"]
+
+  - id: lux_moda
+    name: "Люкс ФМ - мода і краса"
+    type: html
+    url: "https://lux.fm/moda-i-krasa_t5"
+    list: { link_regex: "lux\\.fm/moda/[a-z0-9-]+_n\\d+$" }
+    categories: ["Тренди"]
+    max_items: 10
+    strip_phrases: ["Люкс ФМ", "Lux FM"]
+
+  - id: unian_stars
+    name: "УНІАН Зірки"
+    type: html
+    url: "https://www.unian.ua/lite/stars"
+    list: { link_regex: "unian\\.ua/lite/stars/[a-z0-9-]+-\\d+\\.html$" }
+    categories: ["Відомі люди"]
+    max_items: 12
+
+  - id: unian_kino
+    name: "УНІАН Кіно"
+    type: html
+    url: "https://www.unian.ua/lite/kino"
+    list: { link_regex: "unian\\.ua/lite/kino/[a-z0-9-]+-\\d+\\.html$" }
+    categories: ["Кіно, театр"]
+    max_items: 8
+
+  # ТаблоID (раніше парсився через ScraperAPI через Cloudflare - перевірити, чи віддає сторінки)
+  - id: tabloid_celebrity
+    name: "ТаблоID Зірки"
+    type: html
+    url: "https://tabloid.pravda.com.ua/celebrity/"
+    list: { link_regex: "tabloid\\.pravda\\.com\\.ua/celebrity/[a-z0-9-]+-\\d+/$" }
+    categories: ["Відомі люди"]
+    max_items: 10
+    strip_phrases: ["ТаблоID"]
+
+  - id: tabloid_fashion
+    name: "ТаблоID Мода"
+    type: html
+    url: "https://tabloid.pravda.com.ua/fashion/"
+    list: { link_regex: "tabloid\\.pravda\\.com\\.ua/fashion/[a-z0-9-]+-\\d+/$" }
+    categories: ["Тренди"]
+    max_items: 8
+    strip_phrases: ["ТаблоID"]
+
+  - id: oboz_show
+    name: "Обозреватель Шоу-бізнес"
+    type: html
+    url: "https://www.obozrevatel.com/ukr/shou-oboz/"
+    list: { link_regex: "(?i)ukr/section-(shou-oboz|show)[^/]*/([^/]+/)?news-[a-z0-9-]+\\.html$" }
+    categories: ["Відомі люди"]
+    content_selector: ".newsFull_text"
+    remove_selectors: ["[class*=recommendations]", ".videoOfDay", ".newsFull_footer", ".newsFull_relatedTopics",
+                       "[class*=newsFull_subscribe]", ".newsShare", ".newsReactions", ".newsMeta", "figcaption", "aside"]
+    strip_phrases: ["Раніше OBOZ", "Раніше ми писали", "OBOZ.UA", "Тільки перевірена інформація"]
+    exclude_url_patterns: ["-video-"]
+    max_items: 10
+    enabled: false   # ці ж новини бере versal.media - увімкніть, якщо зірок мало
+
+  # ============== ЗАРУБІЖНІ (NAP перекладає) ==============
+  - id: vogue_com
+    name: "Vogue (US)"
+    url: "https://www.vogue.com/feed/rss"
+    categories: ["Світові новини моди"]
+    category_rules: [*fashion_rules]
+    max_items: 10
+    exclude_url_patterns: ["/shopping/", "/product/", "-sale", "/vogue-world"]
+
+  - id: fashionista
+    name: "Fashionista (US)"
+    url: "https://fashionista.com/.rss/full/"
+    categories: ["Світові новини моди"]
+    max_items: 8
+    exclude_keywords: ["Must Read:", "Shop ", "sale"]
+
+  - id: wwd
+    name: "WWD (US)"
+    url: "https://wwd.com/fashion-news/feed/"
+    categories: ["Світові новини моди"]
+    max_items: 8
+
+  - id: harpersbazaar
+    name: "Harper's Bazaar (US)"
+    url: "https://www.harpersbazaar.com/rss/all.xml/"
+    category_rules: [*fashion_rules]
+    require_category: true
+    max_items: 10
+
+  - id: elle_com
+    name: "ELLE (US)"
+    url: "https://www.elle.com/rss/all.xml/"
+    category_rules: [*fashion_rules]
+    require_category: true
+    max_items: 10
+
+  - id: pagesix
+    name: "Page Six (US) - зірки"
+    url: "https://pagesix.com/feed/"
+    categories: ["Відомі люди"]
+    max_items: 8
+
+  - id: variety
+    name: "Variety (US) - кіно, серіали"
+    url: "https://variety.com/feed/"
+    categories: ["Кіно, театр"]
+    max_items: 6
+    exclude_keywords: ["Box Office", "podcast", "Podcast"]
+
+  - id: allure
+    name: "Allure (US) - б'юті"
+    url: "https://www.allure.com/feed/rss"
+    categories: ["Косметологія"]
+    max_items: 6
+    exclude_url_patterns: ["/shopping/", "/product/", "best-"]
+
+  - id: dezeen
+    name: "Dezeen (UK) - дизайн, інтер'єр"
+    url: "https://www.dezeen.com/feed/"
+    categories: ["Інтер'єр та архітектура"]
+    max_items: 6
+    exclude_keywords: ["Dezeen Showroom", "Dezeen Jobs", "Dezeen Debate", "Dezeen Agenda"]
+
+  - id: archdigest
+    name: "Architectural Digest (US)"
+    url: "https://www.architecturaldigest.com/feed/rss"
+    categories: ["Інтер'єр та архітектура"]
+    max_items: 6
+    exclude_url_patterns: ["/shopping/", "/product/", "best-"]
