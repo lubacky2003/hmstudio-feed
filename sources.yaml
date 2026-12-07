@@ -261,13 +261,16 @@ sources:
     categories: ["Кіно, театр"]
     max_items: 6
     exclude_keywords: ["Box Office", "podcast", "Podcast"]
+    enabled: false   # голлівудський бізнес (угоди студій, Боллівуд, нагороди локейшн-менеджерів) - не тема сайту, шкодить Discover
 
   - id: allure
     name: "Allure (US) - б'юті"
     url: "https://www.allure.com/feed/rss"
     categories: ["Косметологія"]
     max_items: 6
-    exclude_url_patterns: ["/shopping/", "/product/", "best-"]
+    exclude_url_patterns: ["/shopping/", "/product/", "best-", "/review/"]
+    # особистий досвід авторки (I tried / I tested) після перекладу стає фейковим досвідом нашої авторки
+    exclude_keywords: [" I tried", " I tested", " I bought", " I signed up", " I've been using", " I spent", "my skin", "my membership"]
 
   - id: dezeen
     name: "Dezeen (UK) - дизайн, інтер'єр"
