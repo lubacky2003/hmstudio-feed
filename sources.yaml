@@ -234,6 +234,8 @@ sources:
     url: "https://wwd.com/fashion-news/feed/"
     categories: ["Світові новини моди"]
     max_items: 8
+    # бізнес-новини без моди/зірок (оренда офісів, курорти, IT-компанії, ліцензійні угоди)
+    exclude_keywords: ["Palantir", "real estate", "office space", "layoffs", "quarterly results", "earnings call"]
 
   - id: harpersbazaar
     name: "Harper's Bazaar (US)"
