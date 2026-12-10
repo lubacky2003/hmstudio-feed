@@ -146,7 +146,7 @@ sources:
     type: html
     url: "https://vogue.ua/"
     list: { link_regex: "vogue\\.ua/article/(fashion|beauty|culture)/[a-z0-9-]+/[a-z0-9-]+-\\d+\\.html$" }
-    max_items: 15
+    max_items: 25
     category_rules:
       - { category: "Тренди", url: ["/article/fashion/"] }
       - { category: "Косметологія", url: ["/article/beauty/"] }
@@ -161,7 +161,7 @@ sources:
     url: "https://lux.fm/moda-i-krasa_t5"
     list: { link_regex: "lux\\.fm/moda/[a-z0-9-]+_n\\d+$" }
     categories: ["Тренди"]
-    max_items: 10
+    max_items: 15
     strip_phrases: ["Люкс ФМ", "Lux FM"]
 
   - id: unian_stars
@@ -170,7 +170,7 @@ sources:
     url: "https://www.unian.ua/lite/stars"
     list: { link_regex: "unian\\.ua/lite/stars/[a-z0-9-]+-\\d+\\.html$" }
     categories: ["Відомі люди"]
-    max_items: 12
+    max_items: 20
 
   - id: unian_kino
     name: "УНІАН Кіно"
@@ -178,7 +178,7 @@ sources:
     url: "https://www.unian.ua/lite/kino"
     list: { link_regex: "unian\\.ua/lite/kino/[a-z0-9-]+-\\d+\\.html$" }
     categories: ["Кіно, театр"]
-    max_items: 8
+    max_items: 10
 
   # ТаблоID (раніше парсився через ScraperAPI через Cloudflare - перевірити, чи віддає сторінки)
   - id: tabloid_celebrity
@@ -187,7 +187,7 @@ sources:
     url: "https://tabloid.pravda.com.ua/celebrity/"
     list: { link_regex: "tabloid\\.pravda\\.com\\.ua/celebrity/[a-z0-9-]+-\\d+/$" }
     categories: ["Відомі люди"]
-    max_items: 10
+    max_items: 15
     strip_phrases: ["ТаблоID"]
 
   - id: tabloid_fashion
@@ -196,7 +196,7 @@ sources:
     url: "https://tabloid.pravda.com.ua/fashion/"
     list: { link_regex: "tabloid\\.pravda\\.com\\.ua/fashion/[a-z0-9-]+-\\d+/$" }
     categories: ["Тренди"]
-    max_items: 8
+    max_items: 12
     strip_phrases: ["ТаблоID"]
 
   - id: oboz_show
@@ -219,21 +219,21 @@ sources:
     url: "https://www.vogue.com/feed/rss"
     categories: ["Світові новини моди"]
     category_rules: [*fashion_rules]
-    max_items: 10
+    max_items: 6
     exclude_url_patterns: ["/shopping/", "/product/", "-sale", "/vogue-world"]
 
   - id: fashionista
     name: "Fashionista (US)"
     url: "https://fashionista.com/.rss/full/"
     categories: ["Світові новини моди"]
-    max_items: 8
+    max_items: 5
     exclude_keywords: ["Must Read:", "Shop ", "sale"]
 
   - id: wwd
     name: "WWD (US)"
     url: "https://wwd.com/fashion-news/feed/"
     categories: ["Світові новини моди"]
-    max_items: 8
+    max_items: 5
     # бізнес-новини без моди/зірок (оренда офісів, курорти, IT-компанії, ліцензійні угоди)
     exclude_keywords: ["Palantir", "real estate", "office space", "layoffs", "quarterly results", "earnings call"]
 
@@ -242,20 +242,21 @@ sources:
     url: "https://www.harpersbazaar.com/rss/all.xml/"
     category_rules: [*fashion_rules]
     require_category: true
-    max_items: 10
+    max_items: 6
 
   - id: elle_com
     name: "ELLE (US)"
     url: "https://www.elle.com/rss/all.xml/"
     category_rules: [*fashion_rules]
     require_category: true
-    max_items: 10
+    max_items: 6
 
   - id: pagesix
     name: "Page Six (US) - зірки"
     url: "https://pagesix.com/feed/"
     categories: ["Відомі люди"]
     max_items: 8
+    enabled: false   # американський таблоїд (плітки, суди, скандали) - після AI-рерайту шкодить довірі Google до сайту
 
   - id: variety
     name: "Variety (US) - кіно, серіали"
